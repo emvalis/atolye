@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="tr" data-app-version="1.3.0">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5EFE4" id="themeColorMeta">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚡%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){var t=null;try{t=localStorage.getItem("emv")}catch(e){}
+if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";
+document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");
+document.getElementById("themeColorMeta").content=t==="dark"?"#110E0B":"#F5EFE4"})();
+</script>
+<title>Emvalis Nexus | Akıllı iş asistanınız</title>
+<meta name="description" content="Emvalis Nexus: günlük bilgisayar işlerinizi hızlandıran genel amaçlı Windows asistanı.">
+<link rel="stylesheet" href="../../assets/atolye.css">
+<link rel="stylesheet" href="../../assets/atolye-theme.css">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css?v=7">
+</head>
+<body>
+<a href="#icerik" class="skip-link">İçeriğe geç</a>
+<!-- ===== NAVBAR ===== -->
+  <div class="prog" aria-hidden="true"></div>
+<header>
+  <div class="bar">
+    <a class="logo" href="https://emvalis.github.io/" aria-label="Emvalis ana sayfa">Em<b>valis</b><span class="logo-dot"></span></a>
+    <nav class="bar-r" aria-label="Ana gezinme">
+      <a class="navbtn" href="https://emvalis.github.io/" aria-label="Ana sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="lbl">Ana sayfa</span></a>
+      <a class="navbtn on" href="../../" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 2.4"/><circle cx="12" cy="12" r="2.6"/></svg>Atölye</a>
+      <button id="snd" type="button">♪</button>
+      <div class="tog" id="tog" role="switch" aria-checked="false" aria-label="Koyu tema" tabindex="0"><div class="knob" id="knob">☀️</div></div>
+    </nav>
+  </div>
+</header>
+<nav class="nav-links" role="navigation" aria-label="Sayfa bölümleri">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#ekran-goruntuleri">Ekran Görüntüleri</a>
+        <a href="#indir">İndir</a>
+      </nav>
+
+
+
+
+  <!-- ===== HERO ===== -->
+  <div class="wrap">
+<div class="ehero">
+          <div>
+        <span class="chip"><i class="fa-solid fa-shield-halved"></i> Emvalis Nexus · V.25.16 • Güvenli, Hızlı & Kararlı</span>
+        <h1><span>Akıllı iş</span><em>asistanınız</em></h1>
+        <p>Emvalis Nexus, günlük bilgisayar işlerinizi kolaylaştıran <strong>genel amaçlı</strong> bir Windows asistanıdır. Tekrarlayan görevleri otomatikleştirir, sık kullandığınız araçları tek yerde toplar ve size zaman kazandırır. Ekranınızın sağ alt köşesinde, elinizin altında durur.</p>
+
+        
+        <div class="hero-cta" role="group" aria-label="Ana eylemler">
+          <a class="btn p" href="src/exe/Kurulum.exe" download="Emvalis-Nexus.exe">
+            <i class="fa-solid fa-download"></i> Hemen İndir
+          </a>
+          <a class="btn g" href="#ozellikler"><i class="fa-solid fa-wand-magic-sparkles"></i> Özellikleri İncele</a>
+        </div>
+      </div>
+      
+      
+      <div class="hero-visual nx" role="group" aria-label="Emvalis programının penceresi"><div class="nx-app"><svg viewBox="0 0 465 225" aria-hidden="true"><defs><linearGradient id="nxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#688b7c"/><stop offset="0.5" stop-color="#2c5c42"/><stop offset="1" stop-color="#204631"/></linearGradient></defs><rect width="465" height="225" rx="14" fill="url(#nxg)"/><g fill="#000" fill-opacity=".1"><rect x="30" y="60" width="261" height="34" rx="17"/><rect x="30" y="100" width="261" height="34" rx="17"/><rect x="30" y="140" width="261" height="34" rx="17"/></g><rect class="nx-btn" x="308.5" y="61" width="131" height="33" rx="12" fill="#001408" fill-opacity="0.38" stroke="#fff" stroke-opacity=".32"/><rect class="nx-btn" x="308.5" y="101" width="131" height="33" rx="12" fill="#001408" fill-opacity="0.5" stroke="#fff" stroke-opacity=".32"/><rect class="nx-btn" x="308.5" y="141" width="131" height="33" rx="12" fill="#001408" fill-opacity="0.62" stroke="#fff" stroke-opacity=".32"/><g fill="#fff" font-family="'Times New Roman',Tinos,'Liberation Serif',serif"><text x="106" y="33" font-size="28" font-weight="700"><tspan fill="#ffd166">Em</tspan><tspan fill="#b8f5d8">valis</tspan></text><text x="214" y="46" text-anchor="end" font-size="11" font-style="italic" fill="#ffd166">Nexus</text><text x="118" y="84" textLength="116" lengthAdjust="spacingAndGlyphs" font-size="19">Yunus Tuncer</text><text x="130" id="ipTxt" y="125" textLength="94" lengthAdjust="spacingAndGlyphs" font-size="19">10.29.10.23</text><text x="108" y="165" textLength="136" lengthAdjust="spacingAndGlyphs" font-size="19">NEXUS-MASASI</text><text x="351" y="84" textLength="44" lengthAdjust="spacingAndGlyphs" font-size="19">Menü</text><text x="342" y="124" textLength="65" lengthAdjust="spacingAndGlyphs" font-size="19">IP Yenile</text><text x="337" y="164" textLength="73" lengthAdjust="spacingAndGlyphs" font-size="19">TK Reset</text></g><g class="pin"><image x="11" y="13" width="23" height="24" href="assets/img/ikon-1.png"/></g><g class="spin"><image x="271" y="37" width="21" height="21" href="assets/img/ikon-2.png"/></g><g class="gear"><image x="348" y="15" width="23" height="23" href="assets/img/ikon-3.png"/></g><g class=""><image x="383" y="22" width="24" height="8" href="assets/img/ikon-4.png"/></g><g class=""><image x="422" y="14" width="25" height="25" href="assets/img/ikon-5.png"/></g><g class=""><image x="92" y="66" width="22" height="22" href="assets/img/ikon-6.png"/></g><g class=""><image x="99" y="106" width="23" height="23" href="assets/img/ikon-7.png"/></g><g class=""><image x="76" y="146" width="25" height="24" href="assets/img/ikon-8.png"/></g><g class="nxic"><image x="25" y="189" width="22" height="24" href="assets/img/ikon-9.png"/></g><g class="nxic"><image x="53" y="189" width="24" height="24" href="assets/img/ikon-10.png"/></g><g class="nxic"><image x="83" y="189" width="24" height="24" href="assets/img/ikon-11.png"/></g><g class="bell"><image x="113" y="189" width="24" height="24" href="assets/img/ikon-12.png"/></g><g class="nxic"><image x="143" y="189" width="24" height="24" href="assets/img/ikon-13.png"/></g><g class="nxic"><image x="310" y="189" width="23" height="24" href="assets/img/ikon-14.png"/></g><g class="nxic"><image x="344" y="189" width="25" height="24" href="assets/img/ikon-15.png"/></g><g class="nxic"><image x="379" y="189" width="24" height="24" href="assets/img/ikon-16.png"/></g><g class="nxic"><image x="415" y="189" width="23" height="24" href="assets/img/ikon-17.png"/></g></svg></div></div>
+      
+    </div>
+<div class="band" aria-hidden="true"><div><span>PC Bilgi Gösterimi</span><span>Hızlı Erişim Butonları</span><span>E-Kütüğe Taşıma Botu</span><span>Hata Yok Botu</span><span>Resmi Senet Stil Sabitleme</span><span>Açılışta NumLock Ayarı</span><span>Q-F Klavye Geçişi</span><span>İşlem İçi E-Kütüğe Taşıma</span><span>Kanuni İpotek Belge Girişi</span><span>Müdür İçin İşlem İhlali</span><span>Otomatik E-imza</span><span>PC Bilgi Gösterimi</span><span>Hızlı Erişim Butonları</span><span>E-Kütüğe Taşıma Botu</span><span>Hata Yok Botu</span><span>Resmi Senet Stil Sabitleme</span><span>Açılışta NumLock Ayarı</span><span>Q-F Klavye Geçişi</span><span>İşlem İçi E-Kütüğe Taşıma</span><span>Kanuni İpotek Belge Girişi</span><span>Müdür İçin İşlem İhlali</span><span>Otomatik E-imza</span></div></div>
+<main id="icerik" role="main">
+
+    <!-- ===== STATS ===== -->
+    <section aria-label="istatistikler">
+      <div class="estats reveal">
+
+        <div class="estat" role="group" aria-label="Günlük kazanç">
+          <div class="num" data-count="45">0</div>
+          <div class="lbl">Ort. Günlük Zaman Kazancı<br><small>(dk)</small></div>
+        </div>
+
+        <div class="estat" role="group" aria-label="Haftalık kazanç">
+          <div class="num" data-count="3.45">0</div>
+          <div class="lbl">Ort. Haftalık Zaman Kazancı<br><small>(saat)</small></div>
+        </div>
+
+        <div class="estat" role="group" aria-label="Yıllık kazanç">
+          <div class="num" data-count="24.5">0</div>
+          <div class="lbl">Ort. Yıllık Zaman Kazancı<br><small>(iş günü)</small></div>
+        </div>
+
+        <div class="estat" role="group" aria-label="Memnuniyet oranı">
+          <div class="num" data-count="94">0</div>
+          <div class="lbl">% Memnuniyet</div>
+        </div>
+
+      </div>
+    </section>
+
+
+
+    <!-- ===== ÖZELLİKLER ===== -->
+    <section id="ozellikler" aria-labelledby="ozellikler-title">
+      <h2 id="ozellikler-title"><i class="fas fa-star"></i> Özellikler</h2>
+      <p class="sub">
+        Emvalis Nexus, günlük işlerinizi hızlandırmak için geliştirilmiş akıllı bir yardımcıdır. Tekrarlayan işlemleri otomatikleştirir ve hata payını azaltır.</p>
+
+
+
+                  
+      <div class="searchbar-wrapper" role="search" aria-label="Özellik arama ve toplam özellik">
+        <input id="featureSearch" type="search" 
+              placeholder="Özellik ara (örn. imza, SMS, mirasçı...)" 
+              aria-label="Özellik ara">
+        <span class="feature-count" aria-label="Toplam 20 özellik">
+          <i class="fas fa-layer-group"></i> <strong>20 Özellik</strong>
+        </span>
+      </div>
+
+
+
+      
+
+
+
+      <div class="fgrid" id="featureGrid" aria-live="polite">
+        <!-- Orijinal içerik + modal tetikleyicileri -->
+
+
+
+
+        <!-- 1. PC Bilgi Gösterimi -->
+        <article class="card feature" data-tags="ip kullanıcı adı bilgisayar" tabindex="0"
+                onclick="openDetail('modal-ipinfo')" onkeypress="if(event.key==='Enter') openDetail('modal-ipinfo')">
+          <i class="fas fa-network-wired" aria-hidden="true"></i>
+          <h3>PC Bilgi Gösterimi</h3>
+          <p>IP adresi, oturum kullanıcı adı ve bilgisayar adını ana ekranda görüntüler.</p>
+        </article>
+
+        <!-- 2. Hızlı Erişim Butonları -->
+        <article class="card feature" data-tags="ebys mail portal youtube hızlı erişim" tabindex="0"
+                onclick="openDetail('modal-quicklinks')" onkeypress="if(event.key==='Enter') openDetail('modal-quicklinks')">
+          <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+          <h3>Hızlı Erişim Butonları</h3>
+          <p>EBYS, e-posta, portal ve YouTube için sol alt köşede tek tıkla erişim.</p>
+        </article>
+
+        <!-- 3. E-Kütüğe Taşıma Botu -->
+        <article class="card feature" data-tags="e-kütük otomasyon bot" tabindex="0"
+                onclick="openDetail('modal-ekutuk')" onkeypress="if(event.key==='Enter') openDetail('modal-ekutuk')">
+          <i class="fas fa-archive" aria-hidden="true"></i>
+          <h3>E-Kütüğe Taşıma Botu</h3>
+          <p>Belgeleri otomatik olarak e-kütüğe aktararak işlem hızını artırır.</p>
+        </article>
+
+        <!-- 4. Hata Yok Botu -->
+        <article class="card feature" data-tags="hata yok kontrol" tabindex="0"
+                onclick="openDetail('modal-hatayok')" onkeypress="if(event.key==='Enter') openDetail('modal-hatayok')">
+          <i class="fas fa-check-double" aria-hidden="true"></i>
+          <h3>Hata Yok Botu</h3>
+          <p>Toplulaştırma ve benzeri işlemler tamamlandığında, süreci kapatabilmek için hata kontrolünü gerçekleştirir.</p>
+
+        </article>
+
+        <!-- 5. Word Resmi Senet Stil Sabitleme -->
+        <article class="card feature" data-tags="word resmi senet stil" tabindex="0"
+                onclick="openDetail('modal-wordstyle')" onkeypress="if(event.key==='Enter') openDetail('modal-wordstyle')">
+          <i class="fas fa-file-word" aria-hidden="true"></i>
+          <h3>Resmi Senet Stil Sabitleme</h3>
+          <p>Word belgelerinde resmi senet biçimini otomatik sabitler, düzen birliği sağlar.</p>
+        </article>
+
+        <!-- 6. Açılış NumLock Ayarı -->
+        <article class="card feature" data-tags="numlock klavye açılış" tabindex="0"
+                onclick="openDetail('modal-numlock')" onkeypress="if(event.key==='Enter') openDetail('modal-numlock')">
+          <i class="fas fa-keyboard" aria-hidden="true"></i>
+          <h3>Açılışta NumLock Ayarı</h3>
+          <p>Bilgisayar açılışında NumLock tuşunu otomatik etkinleştirir.</p>
+        </article>
+
+        <!-- 7. Q-F Klavye Geçişi -->
+        <article class="card feature" data-tags="klavye q f" tabindex="0"
+                onclick="openDetail('modal-keyboardlayout')" onkeypress="if(event.key==='Enter') openDetail('modal-keyboardlayout')">
+          <i class="fas fa-language" aria-hidden="true"></i>
+          <h3>Q-F Klavye Geçişi</h3>
+          <p>Kullanıcı tercihlerine göre Q veya F klavye düzenine tek tıkla geçiş sağlar.</p>
+        </article>
+
+        <!-- 8. İşlem İçi Tek E-Kütüğe Taşıma -->
+        <article class="card feature" data-tags="işlem içi e-kütük" tabindex="0"
+                onclick="openDetail('modal-inline-ekutuk')" onkeypress="if(event.key==='Enter') openDetail('modal-inline-ekutuk')">
+          <i class="fas fa-folder-plus" aria-hidden="true"></i>
+          <h3>İşlem İçi E-Kütüğe Taşıma</h3>
+          <p>KM taşınmazlarındaki işlemleri tek tıkla e-kütüğe taşır.</p>
+        </article>
+
+        <!-- 9. Kanuni İpotek Belge Girişi -->
+        <article class="card feature" data-tags="kanuni ipotek belge dsi" tabindex="0"
+                onclick="openDetail('modal-ipotek')" onkeypress="if(event.key==='Enter') openDetail('modal-ipotek')">
+          <i class="fas fa-file-signature" aria-hidden="true"></i>
+          <h3>Kanuni İpotek Belge Girişi</h3>
+          <p> kanuni ipoteklerde tek tıkla belge girişi.</p>
+        </article>
+
+        <!-- 10. Müdür İçin İşlem İhlali -->
+        <article class="card feature" data-tags="işlem ihlali müdür" tabindex="0"
+                onclick="openDetail('modal-manager-violation')" onkeypress="if(event.key==='Enter') openDetail('modal-manager-violation')">
+          <i class="fas fa-user-shield" aria-hidden="true"></i>
+          <h3>Müdür İçin İşlem İhlali</h3>
+          <p>Müdür İşlem ihlali açıklamalarını hızlıca ekleme imkanı.</p>
+        </article>
+
+
+
+
+       
+        
+
+        <article class="card feature" data-tags="imza e-imza elektronik" tabindex="0" onclick="openDetail('modal-1')" onkeypress="if(event.key==='Enter') openDetail('modal-1')">
+          <i class="fas fa-pen-fancy" aria-hidden="true"></i>
+          <h3>Otomatik E-imza</h3>
+          <p>Belgeleri hızlı ve güvenli şekilde elektronik imzalama imkanı sunar.</p>
+        </article>
+
+        <article class="card feature" data-tags="belge onay" tabindex="0" onclick="openDetail('modal-2')" onkeypress="if(event.key==='Enter') openDetail('modal-2')">
+          <i class="fas fa-check-circle" aria-hidden="true"></i>
+          <h3>Otomatik Belge Onay</h3>
+          <p>Hazırlanan belgeleri otomatik onaylayarak işlemleri hızlandırır.</p>
+        </article>
+
+        <article class="card feature" data-tags="ilmuhaber" tabindex="0" onclick="openDetail('modal-3')" onkeypress="if(event.key==='Enter') openDetail('modal-3')">
+          <i class="fas fa-file-alt" aria-hidden="true"></i>
+          <h3>Otomatik İlmuhaber</h3>
+          <p>İlmuhaber belgelerini eksiksiz ve hızlıca oluşturur.</p>
+        </article>
+
+        <article class="card feature" data-tags="sms mesaj" tabindex="0" onclick="openDetail('modal-4')" onkeypress="if(event.key==='Enter') openDetail('modal-4')">
+          <i class="fas fa-sms" aria-hidden="true"></i>
+          <h3>Sms Gönderme</h3>
+          <p>Müdürlüğe özel şablonlarla sağ tıkla SMS gönderimi sağlar.</p>
+        </article>
+
+        <article class="card feature" data-tags="açıklama işlem" tabindex="0" onclick="openDetail('modal-5')" onkeypress="if(event.key==='Enter') openDetail('modal-5')">
+          <i class="fas fa-keyboard" aria-hidden="true"></i>
+          <h3>İşlem Açıklama Girme</h3>
+          <p>Tarih, saat ve açıklamayı hızlı ekleme imkanı.</p>
+        </article>
+
+        <article class="card feature" data-tags="dsi izin" tabindex="0" onclick="openDetail('modal-6')" onkeypress="if(event.key==='Enter') openDetail('modal-6')">
+          <i class="fas fa-water" aria-hidden="true"></i>
+          <h3>DSİ İzin Yazısı Girme</h3>
+          <p>Müdürlüğe özel şablonlarla DSİ izin yazılarını kolayca ekler.</p>
+        </article>
+
+        <article class="card feature" data-tags="hicri miladi tarih" tabindex="0" onclick="openDetail('modal-7')" onkeypress="if(event.key==='Enter') openDetail('modal-7')">
+          <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+          <h3>Hicri - Miladi Dönüşüm</h3>
+          <p>Hicri tarihleri Miladi tarihe dönüştürmenize yardımcı olur.</p>
+        </article>
+
+        <article class="card feature" data-tags="bağlantı link" tabindex="0" onclick="openDetail('modal-8')" onkeypress="if(event.key==='Enter') openDetail('modal-8')">
+          <i class="fas fa-link" aria-hidden="true"></i>
+          <h3>Bağlantı Linkleri</h3>
+          <p>Kuruma ait tüm bağlantılara hızlı erişim imkanı sunar.</p>
+        </article>
+
+        <article class="card feature" data-tags="tüzel kişi numarası" tabindex="0" onclick="openDetail('modal-9')" onkeypress="if(event.key==='Enter') openDetail('modal-9')">
+          <i class="fas fa-id-card" aria-hidden="true"></i>
+          <h3>Tüzel Kişi Numarası Girme</h3>
+          <p>Tüzel kişilikleri sağ tıklayarak sorgulama imkanı sunar.</p>
+        </article>
+
+        <article class="card feature" data-tags="ihlâl işlem" tabindex="0" onclick="openDetail('modal-10')" onkeypress="if(event.key==='Enter') openDetail('modal-10')">
+          <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+          <h3>Personel İşlem İhlali Girme</h3>
+          <p> Personel İşlem ihlali açıklamalarını hızlıca ekleme imkanı.</p>
+        </article>
+      </div>
+    </section>
+    <!-- ===== EKRAN GÖRÜNTÜLERİ ===== -->
+    <section id="ekran-goruntuleri" aria-labelledby="gallery-title">
+      <h2 id="gallery-title"><i class="fas fa-images"></i> Ekran Görüntüleri</h2>
+      <p class="sub">
+        Emvalis Nexus deneyimini yakından keşfedin.  
+        Görselleri tıklayarak büyütün, kaydırarak gezin ve detayları yakınlaştırın.  
+        Tam dokunmatik ve klavye desteği ile rahat bir inceleme deneyimi sunar.
+      </p>
+
+      <div class="gallery-grid" id="galleryGrid" aria-label="Görsel galerisi">
+        <figure class="gallery-thumb" tabindex="0" data-src="src/img/0.png">
+          <a href="src/img/0.png" class="glightbox" data-gallery="emvalis" data-title="Ana Sayfa">
+            <img src="src/img/0.png" alt="Ana Sayfa" loading="lazy">
+          </a>
+          <figcaption>Ana Sayfa</figcaption>
+        </figure>
+
+        <figure class="gallery-thumb" tabindex="0" data-src="src/img/1.png">
+          <a href="src/img/1.png" class="glightbox" data-gallery="emvalis" data-title="Menü Ekranı">
+            <img src="src/img/1.png" alt="Menü Ekranı" loading="lazy">
+          </a>
+          <figcaption>Menü Ekranı</figcaption>
+        </figure>
+
+        <figure class="gallery-thumb" tabindex="0" data-src="src/img/2.png">
+          <a href="src/img/2.png" class="glightbox" data-gallery="emvalis" data-title="İlmuhaber Ekranı">
+            <img src="src/img/2.png" alt="İlmuhaber Ekranı" loading="lazy">
+          </a>
+          <figcaption>İlmuhaber Ekranı</figcaption>
+        </figure>
+
+        <figure class="gallery-thumb" tabindex="0" data-src="src/img/3.png">
+          <a href="src/img/3.png" class="glightbox" data-gallery="emvalis" data-title="Hicri -> Miladi">
+            <img src="src/img/3.png" alt="Hicri -> Miladi" loading="lazy">
+          </a>
+          <figcaption>Hicri -> Miladi</figcaption>
+        </figure>
+
+        <!-- Diğer görseller (4..12) aynı şekilde eklendi -->
+        <figure class="gallery-thumb" tabindex="0" data-src="src/img/4.png"><a href="src/img/4.png" class="glightbox"><img src="src/img/4.png" alt="Ana Sayfa" loading="lazy"></a><figcaption>Bağlantılar Ekranı</figcaption></figure>
+        <figure class="gallery-thumb" tabindex="0" data-src="src/img/5.png"><a href="src/img/5.png" class="glightbox"><img src="src/img/5.png" alt="Ana Sayfa" loading="lazy"></a><figcaption> Akıllı Botlar </figcaption></figure>
+        <figure class="gallery-thumb" tabindex="0" data-src="src/img/6.png"><a href="src/img/6.png" class="glightbox"><img src="src/img/6.png" alt="Ana Sayfa" loading="lazy"></a><figcaption>E-İmza Botu</figcaption></figure>
+        <figure class="gallery-thumb" tabindex="0" data-src="src/img/7.png"><a href="src/img/7.png" class="glightbox"><img src="src/img/7.png" alt="Ana Sayfa" loading="lazy"></a><figcaption>Belge Onay Botu</figcaption></figure>
+        <figure class="gallery-thumb" tabindex="0" data-src="src/img/8.png"><a href="src/img/8.png" class="glightbox"><img src="src/img/8.png" alt="Ana Sayfa" loading="lazy"></a><figcaption>İşlem Açıklama</figcaption></figure>
+        <figure class="gallery-thumb" tabindex="0" data-src="src/img/9.png"><a href="src/img/9.png" class="glightbox"><img src="src/img/9.png" alt="Ana Sayfa" loading="lazy"></a><figcaption>Dsi Belge Girişi</figcaption></figure>
+        <figure class="gallery-thumb" tabindex="0" data-src="src/img/10.png"><a href="src/img/10.png" class="glightbox"><img src="src/img/10.png" alt="Ana Sayfa" loading="lazy"></a><figcaption>Sms'ler</figcaption></figure>
+        <figure class="gallery-thumb" tabindex="0" data-src="src/img/11.png"><a href="src/img/11.png" class="glightbox"><img src="src/img/11.png" alt="Ana Sayfa" loading="lazy"></a><figcaption>İşlem İhlali</figcaption></figure>
+        <figure class="gallery-thumb" tabindex="0" data-src="src/img/12.png"><a href="src/img/12.png" class="glightbox"><img src="src/img/12.png" alt="Ana Sayfa" loading="lazy"></a><figcaption>Tüzel Kişi</figcaption></figure>
+
+      </div>
+    </section>
+      
+    
+    
+    <!-- ===== FAQ ===== -->
+      <section aria-labelledby="faq-title">
+        <h2 id="faq-title"><i class="fas fa-question-circle"></i> Sık Sorulan Sorular</h2>
+        <div class="faq fgrid" role="list">
+
+          <div class="card faq-item" role="listitem" tabindex="0">
+            <h4><i class="fas fa-coins"></i> Program ücretli mi?</h4>
+            <p>Hayır, Emvalis tamamen ücretsizdir. Kurumsal veya bireysel kullanım fark etmeksizin herkes tarafından kullanılabilir.</p>
+          </div>
+
+          <div class="card faq-item" role="listitem" tabindex="0">
+            <h4><i class="fas fa-user-shield"></i> Güvenli mi?</h4>
+            <p>Program sadece sizin bilgisayarınızda çalışır ve hiçbir veriyi dışarıya göndermez. İşlemleriniz tamamen yerel ve güvenli şekilde gerçekleşir.</p>
+          </div>
+
+          <div class="card faq-item" role="listitem" tabindex="0">
+            <h4><i class="fas fa-sync"></i> Güncellemeler nasıl yapılır?</h4>
+            <p>Emvalis Nexus, güncel sürümlerini otomatik olarak kontrol eder. Tek bir tıklama ile en son özelliklere ve düzeltmelere erişebilirsiniz.</p>
+          </div>
+
+          <div class="card faq-item" role="listitem" tabindex="0">
+            <h4><i class="fas fa-laptop-code"></i> Hangi sistemlerde çalışır?</h4>
+            <p>Windows 7, 8, 10 ve 11 dahil olmak üzere tüm Windows tabanlı bilgisayarlarda sorunsuz çalışır.</p>
+          </div>
+
+          <div class="card faq-item" role="listitem" tabindex="0">
+            <h4><i class="fas fa-bolt"></i> İş akışımı hızlandırır mı?</h4>
+            <p>Evet, tekrarlayan işlemleri otomatikleştirir ve günlük işlerinizi dakikalar içinde tamamlamanızı sağlar. Kullanıcıların verimliliğini ciddi şekilde artırır.</p>
+          </div>
+
+          <div class="card faq-item" role="listitem" tabindex="0">
+            <h4><i class="fas fa-question"></i> Destek alabilir miyim?</h4>
+            <p>
+              Emvalis Nexus, sade bir arayüz ve temel açıklamalarla gelir. 
+              Sorularınız veya önerileriniz için e-posta yoluyla bize ulaşabilirsiniz.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+
+    <!-- ===== KURULUM ===== -->
+    <section id="indir" aria-labelledby="indir-title">
+      <h2 id="indir-title"><i class="fas fa-wrench"></i> Nasıl Kurulur?</h2>
+      <div class="setup fgrid">
+        <div class="card step"><i class="fas fa-download"></i><h4>1. Programı İndir</h4><p>Aşağıdaki buton ile en güncel versiyonu indir.</p></div>
+        <div class="card step"><i class="fas fa-file-alt"></i><h4>2. Kurulumu Başlat</h4><p>İndirilen exe dosyasını çift tıklayıp kur.</p></div>
+        <div class="card step"><i class="fas fa-check-circle"></i><h4>3. Kullanım</h4><p>Programı açın ve ihtiyacınız olan aracı seçin.</p></div>
+      </div>
+
+      <div class="download" style="text-align:center;margin-top:30px">
+        <h2 style="margin-bottom:10px"><i class="fas fa-download"></i> Emvalis Nexus’u İndir</h2>
+        <div class="indirbtn" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <a class="btn p" href="src/exe/Kurulum.exe" download="Emvalis-Nexus.exe"><i class="fas fa-download"></i> Şimdi İndir</a>
+
+          <a class="btn g" href="#" id="copyDl"><i class="fa-solid fa-link"></i> Linki Kopyala</a>
+        </div>
+        <div id="checksumBox" style="display:none;margin-top:10px;color:var(--muted);font-family:monospace">SHA256 hesaplanıyor…</div>
+      </div>
+    </section>
+
+
+
+
+
+    
+  </main>
+</div>
+
+  <footer>
+    &copy; <span id="year"></span> Emvalis Nexus | Bu yazılım herhangi bir ticari amaç için geliştirilmemiştir. <br>
+    Hata ve öneriler için <a href="https://emvalis.github.io/geri-bildirim/" target="_blank" rel="noopener">geri bildirim gönderin</a>. | Tüm Hakları Saklıdır
+  </footer>
+
+  <!-- ===== GALLERY MODAL (FULL FEATURE) ===== -->
+  <div class="gallery-modal" id="galleryModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Görsel galeri">
+    <div class="gm-backdrop" id="gmBackdrop"></div>
+
+    <div class="gm-panel" role="document" aria-live="polite">
+      <button class="gm-close" id="gmClose" aria-label="Kapat (Escape)">✕</button>
+
+      <div class="gm-stage" id="gmStage" tabindex="0">
+        <div class="gm-loader" id="gmLoader" aria-hidden="true"></div>
+        <img id="gmImage" src="" alt="" draggable="false">
+        <div class="gm-caption" id="gmCaption" aria-hidden="false"></div>
+      </div>
+
+      <div class="gm-controls">
+        <button id="gmPrev" class="gm-btn" aria-label="Önceki (←)"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="gm-meta" id="gmMeta">1 / 1</div>
+        <button id="gmNext" class="gm-btn" aria-label="Sonraki (→)"><i class="fa-solid fa-chevron-right"></i></button>
+        <button id="gmZoom" class="gm-btn" aria-label="Büyüt/Küçült"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+        <button id="gmFull" class="gm-btn" aria-label="Tam ekran"><i class="fa-solid fa-expand"></i></button>
+      </div>
+
+      <div class="gm-thumbs" id="gmThumbs" aria-label="Küçük önizlemeler" role="list"></div>
+    </div>
+  </div>
+
+  <!-- ===== FEATURE DETAIL MODALS ===== -->
+  <div class="modal detail-modal" id="modal-1"><div class="modal-close" onclick="closeDetail('modal-1')">&times;</div><div class="modal-content"><h3>Otomatik E-imza</h3><p>Belgelerinizi elektronik ortamda güvenli, yasal geçerliliğe sahip ve kullanıcı müdahalesine gerek kalmadan imzalamanıza olanak tanır. Zaman kazandırır, işlem yoğunluğunu azaltır.</p></div></div>
+  <div class="modal detail-modal" id="modal-2"><div class="modal-close" onclick="closeDetail('modal-2')">&times;</div><div class="modal-content"><h3>Otomatik Belge Onay</h3><p>Hazırlanan belgeleri kurum içi kurallara göre otomatik olarak onaylayarak iş akışını hızlandırır ve manuel hataların önüne geçer.</p></div></div>
+  <div class="modal detail-modal" id="modal-3"><div class="modal-close" onclick="closeDetail('modal-3')">&times;</div><div class="modal-content"><h3>Otomatik İlmuhaber</h3><p>İlmuhaber belgeleri sistem üzerinden hızlıca oluşturularak, eksiksiz ve kuruma özel formatta kullanıcıya sunulur. Süreçler standartlaşır.</p></div></div>
+  <div class="modal detail-modal" id="modal-4"><div class="modal-close" onclick="closeDetail('modal-4')">&times;</div><div class="modal-content"><h3>SMS Gönderme</h3><p>Sağ tıklama menüsü üzerinden vatandaşlara tek tıkla, müdürlüğe özgü şablonlarla SMS gönderme imkânı sunar. Hızlı ve etkili iletişim sağlar.</p></div></div>
+  <div class="modal detail-modal" id="modal-5"><div class="modal-close" onclick="closeDetail('modal-5')">&times;</div><div class="modal-content"><h3>İşlem Açıklama Girme</h3><p>İşlem açıklamalarını hızlıca, hazır metinlerle sisteme eklemenize olanak tanır. Yazım hatalarını azaltır, işlem sürelerini kısaltır.</p></div></div>
+  <div class="modal detail-modal" id="modal-6"><div class="modal-close" onclick="closeDetail('modal-6')">&times;</div><div class="modal-content"><h3>DSİ İzin Yazısı Girme</h3><p>DSİ izin belgelerini hazır şablonlarla sisteme otomatik olarak eklemenizi sağlar. Belgeler hızlı ve eksiksiz şekilde tamamlanır.</p></div></div>
+  <div class="modal detail-modal" id="modal-7"><div class="modal-close" onclick="closeDetail('modal-7')">&times;</div><div class="modal-content"><h3>Hicri - Miladi Dönüşüm</h3><p>Hicri ve Miladi tarihler arasında otomatik dönüşüm sağlayarak, resmi işlemlerde doğru tarih formatını sunar.</p></div></div>
+  <div class="modal detail-modal" id="modal-8"><div class="modal-close" onclick="closeDetail('modal-8')">&times;</div><div class="modal-content"><h3>Bağlantı Linkleri</h3><p>Kurum içi sık kullanılan web siteleri, sistemler ve uygulamalara tek noktadan erişim sağlar. İş akışını kolaylaştırır.</p></div></div>
+  <div class="modal detail-modal" id="modal-9"><div class="modal-close" onclick="closeDetail('modal-9')">&times;</div><div class="modal-content"><h3>Tüzel Kişi Numarası Girme</h3><p>Tüzel kişi bilgilerini sisteme hızlıca ve doğru biçimde entegre etmenize olanak tanıyacak bir modül.</p></div></div>
+  <div class="modal detail-modal" id="modal-10"><div class="modal-close" onclick="closeDetail('modal-10')">&times;</div><div class="modal-content"><h3>İşlem İhlali Girme</h3><p>İşlem ihlali açıklamalarının sisteme hızlı ve standart biçimde girilmesini sağlayacak kullanıcı dostu bir özellik.</p></div></div>
+  
+  
+  
+  
+
+  <!-- Shortcuts modal -->
+  <div class="modal detail-modal shortcuts" id="modal-shortcuts"><div class="modal-close" onclick="closeDetail('modal-shortcuts')">&times;</div>
+    <div class="modal-content">
+      <h3>Klavye Kısayolları</h3>
+      <table>
+        <tr><th>Kısayol</th><th>Eylem</th></tr>
+        <tr><td><kbd>/</kbd></td><td>Özellik aramasını odakla</td></tr>
+        <tr><td><kbd>?</kbd></td><td>Bu kılavuzu aç</td></tr>
+        <tr><td><kbd>g</kbd> ardından <kbd>o</kbd></td><td>Özellikler'e git</td></tr>
+        <tr><td><kbd>g</kbd> ardından <kbd>e</kbd></td><td>Ekran görüntülerine git</td></tr>
+        <tr><td><kbd>g</kbd> ardından <kbd>i</kbd></td><td>İndir bölümüne git</td></tr>
+      </table>
+    </div>
+  </div>
+
+
+
+
+
+
+  <!-- Changelog modal -->
+<div class="modal detail-modal" id="modal-changelog">
+  <div class="modal-close" onclick="closeDetail('modal-changelog')">&times;</div>
+
+  <div class="modal-content dev-note">
+      <h3>📢 Geliştiriciden Mesaj</h3>
+      
+      <p>
+        Günlük iş akışımızı hızlandırmak için başlattığımız küçük bir otomasyon denemesi, 
+        zamanla kapsamlı ve güvenilir bir araca dönüştü. Çözüm odaklı yaklaşımımızı 
+        paylaşarak benzer ihtiyaçları olan herkesin bu kolaylıktan yararlanabileceğini gördük.
+      </p>
+
+      <p>
+        Bu nedenle Emvalis Nexus’u sürekli geliştiriyor; verimliliği artıran, 
+        hata payını en aza indiren ve kullanıcı deneyimini iyileştiren 
+        yeni özelliklere odaklanıyoruz. Topluluktan gelen her geri bildirim, 
+        yol haritamızı şekillendiren değerli bir kılavuz oluyor.
+      </p>
+
+      <p>
+        Bilgi ve deneyim paylaşıldıkça çoğalır. Projenin açık kalması ve 
+        katkıya açık bir yapıda ilerlemesi de bu anlayışın doğal bir yansımasıdır.
+      </p>
+
+      <p class="sign">
+        İlginiz ve desteğiniz için teşekkür ederim.<br>
+        <em>— Yunus TUNCER</em>
+      </p>
+
+      <div class="dev-actions">
+        <a href="https://emvalis.github.io/geri-bildirim/" target="_blank" rel="noopener" class="btn primary">Görüşünüzü Paylaşın</a>
+        <!-- <a href="https://github.com/ornek/emvalis" target="_blank" class="btn secondary">GitHub</a>
+        <a href="/indir" class="btn download">⬇ İndir</a> -->
+      </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+  <div class="fab">
+  <button class="helpbtn" id="changelogBtn" aria-label="Sürüm notları" title="Yenilikler"><i class="fa-solid fa-user-pen"></i></button>
+
+    <button class="backtop" id="backtop" aria-label="Yukarı çık"><i class="fa-solid fa-arrow-up"></i></button>
+  </div>
+
+  <!-- JSON-LD: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Emvalis",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Windows",
+    "downloadUrl": "src/exe/Kurulum.exe",
+    "offers": {"@type":"Offer","price":"0","priceCurrency":"TRY"},
+    "description": "Günlük bilgisayar işlerini hızlandıran ücretsiz yardımcı.",
+    "softwareVersion": "1.3.0"
+  }
+  </script>
+
+  <!-- Inlined JS (keeps original functionality + upgrades) -->
+  
+
+  <!-- GLightbox CDN (keeps gallery progressive) -->
+  
+  
+  
+  
+
+
+<script src="../../assets/atolye.js"></script>
+
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+
+
+<script src="assets/js/ilceler.js"></script>
+<script src="assets/js/main.js?v=7"></script>
+</body>
+</html>
+
+
+

@@ -42,6 +42,11 @@
     });
   }
 
+  /* Başka sekmede ya da geri tuşuyla dönüşte tema güncel kalsın */
+  const sync = () => { let t; try { t = localStorage.getItem('emv'); } catch (e) {} if (t === 'dark' || t === 'light') paint(t); };
+  addEventListener('pageshow', sync);
+  addEventListener('storage', sync);
+
   /* Harita eş yükselti çizgileri */
   const svg = $('#contours');
   function drawContours() {
@@ -80,7 +85,7 @@
   const fmt = (n, l) => String(n.toFixed(2)).padStart(l, '0');
   let raf = 0;
   addEventListener('pointermove', (e) => {
-    if (raf) return;
+    if (raf || e.pointerType !== 'mouse') return;
     raf = requestAnimationFrame(() => {
       raf = 0;
       if (coord) coord.textContent = `E ${fmt(480000 + e.clientX * 3.7, 9)} · N ${fmt(4320000 + e.clientY * 3.7, 10)}`;

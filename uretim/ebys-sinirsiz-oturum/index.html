@@ -19,6 +19,25 @@ document.getElementById("themeColorMeta").content=t==="dark"?"#110E0B":"#F5EFE4"
 <meta name="description" content="EBYS oturum kapanma uyarısını tek bir yer imiyle devre dışı bırakma aracı.">
 <link rel="stylesheet" href="../../assets/atolye.css">
 <link rel="stylesheet" href="../../assets/atolye-theme.css">
+<style>
+.demo.paused *,.demo.paused *::before,.demo.paused *::after{animation-play-state:paused!important}
+.codebox pre{max-height:180px;overflow:auto;overscroll-behavior:contain}
+.faq summary,.tab{touch-action:manipulation}
+@media(hover:none) and (pointer:coarse){.sub .cta{display:none}}
+@media(max-width:640px){
+ main.tez{padding:14px 14px 36px}
+ main.tez .hero3.sub{display:grid;gap:14px;padding:0}
+ main.tez .hero3.sub>*:first-child{padding:20px 18px}
+ main.tez .hero3.sub h1{margin-top:6px}
+ .panel{padding:18px}.tab{min-height:44px}
+ #cp{width:100%;min-height:48px}
+}
+</style>
+<style>
+.bar-r #snd{box-sizing:border-box;flex:none;width:40px;height:40px;padding:0;margin:0;border-radius:13px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border2);color:var(--accent);cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation}
+.bar-r #snd:hover{border-color:var(--accent)}
+.bar-r #snd:active{transform:scale(.94)}
+</style>
 </head>
 <body>
 <header>
@@ -27,6 +46,7 @@ document.getElementById("themeColorMeta").content=t==="dark"?"#110E0B":"#F5EFE4"
     <nav class="bar-r" aria-label="Ana gezinme">
       <a class="navbtn" href="https://emvalis.github.io/" aria-label="Ana sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="lbl">Ana sayfa</span></a>
       <a class="navbtn on" href="../../" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 2.4"/><circle cx="12" cy="12" r="2.6"/></svg>Atölye</a>
+      <button class="ibtn" id="snd" type="button"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg></button>
       <div class="tog" id="tog" role="switch" aria-checked="false" aria-label="Koyu tema" tabindex="0"><div class="knob" id="knob">☀️</div></div>
     </nav>
   </div>
@@ -44,7 +64,7 @@ document.getElementById("themeColorMeta").content=t==="dark"?"#110E0B":"#F5EFE4"
       <p class="lead rv" style="--d:2">Bir süre işlem yapılmayınca çıkan "oturum sonlanacak" uyarısını tek bir yer imiyle devre dışı bırakın. Program kurmanız gerekmez.</p>
       <div class="cta rv" style="--d:3">
         <a class="btn p dragbtn" id="bm" href="#" draggable="true">🔒 Ebys Açık Tut</a>
-        <span class="hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Yer imleri çubuğuna sürükleyin</span>
+        <span class="hint" id="hint" role="status"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Yer imleri çubuğuna sürükleyin</span>
         
       </div>
       <div class="mobnote">Bu yöntem bilgisayar tarayıcıları için hazırlandı. Telefon tarayıcılarında yer imi kodları genellikle çalışmaz.<button class="btn g" id="share" type="button">Sayfayı bilgisayarıma gönder</button></div>
@@ -96,8 +116,8 @@ document.getElementById("themeColorMeta").content=t==="dark"?"#110E0B":"#F5EFE4"
         <div class="codebox"><pre id="code"></pre></div>
         <div style="margin-top:12px"><button class="btn g" id="cp" type="button">Kodu kopyala</button></div>
         <div class="tabs" role="tablist">
-          <button class="tab on" data-p="c" type="button">Chrome / Edge</button>
-          <button class="tab" data-p="f" type="button">Firefox</button>
+          <button class="tab on" role="tab" aria-selected="true" aria-controls="c" data-p="c" type="button">Chrome / Edge</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="f" data-p="f" type="button">Firefox</button>
         </div>
         <ol class="steps pane on" id="c">
           <li>Yer imleri çubuğuna sağ tıklayın ve <b>Sayfa ekle</b>'yi seçin.</li>
@@ -146,6 +166,23 @@ document.getElementById("themeColorMeta").content=t==="dark"?"#110E0B":"#F5EFE4"
 </footer>
 <script src="../../assets/atolye.js"></script>
 <script>
+/* Sesler: Emvalis Drive ile aynı ayarı (emv-ses) kullanır */
+const sfx=(()=>{
+ const b=document.getElementById('snd'),N={tap:[700],on:[523,784],ok:[523,659,784,1047],warn:[330,247],grab:[440,660],theme:[660,990],open:[600,900],close:[900,600]};
+ let on=true,ac;
+ const read=()=>{try{on=localStorage.getItem('emv-ses')!=='0'}catch(e){}};
+ const paint=()=>{const l=on?'Sesi kapat':'Sesi aç';b.innerHTML=on?'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>':'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg>';b.title=l;b.setAttribute('aria-label',l)};
+ function play(k){const C=window.AudioContext||window.webkitAudioContext;if(!on||!C)return;
+  try{ac=ac||new C();ac.resume();N[k].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.08;
+   o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.18)})}catch(e){}}
+ b.onclick=()=>{on=!on;try{localStorage.setItem('emv-ses',on?'1':'0')}catch(e){}paint();play('on')};
+ addEventListener('pageshow',()=>{read();paint()});read();paint();
+ const t=document.getElementById('tog');
+ t.addEventListener('click',()=>play('theme'));t.addEventListener('keydown',e=>{if(!e.repeat&&(e.key==='Enter'||e.key===' '))play('theme')});
+ document.querySelectorAll('.faq details').forEach(d=>d.querySelector('summary').addEventListener('click',()=>play(d.open?'close':'open')));
+ return play})();
+</script>
+<script>
 (()=>{
 const dm=document.querySelector('.demo'),win=dm.querySelector('.win');
 const box=document.createElement('div');box.style.cssText='position:relative;overflow:hidden';dm.insertBefore(box,win);box.appendChild(win);
@@ -154,17 +191,24 @@ fit();addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver
 const code=String.raw`javascript:(function(){var t=top,d=t.document;function s(w){try{w.ISbirDahaSorma=true;for(var i=0;i<w.frames.length;i++)s(w.frames[i])}catch(e){}}s(t);clearInterval(t.__e);t.__e=setInterval(function(){s(t)},1e3);function k(i,c,h){var x=d.getElementById(i);x&&x.remove();x=d.createElement('div');x.id=i;x.style.cssText='position:fixed;z-index:999999;font:13px system-ui;color:#fff;background:rgba(20,30,25,.85);'+c;x.innerHTML=h;(d.body||d.documentElement).append(x);return x}k('ebysK','bottom:2px;right:12px;padding:7px 12px;border-radius:20px','<b style="color:#2ecc71">●</b> EBYS açık tut: aktif');var p=k('ebysP','top:50%;left:50%;transform:translate(-50%,-50%) scale(.85);opacity:0;transition:.35s;display:flex;align-items:center;gap:16px;backdrop-filter:blur(18px);border:1px solid #fff3;padding:22px 32px;border-radius:22px;box-shadow:0 12px 40px #0006','<div style="width:44px;height:44px;border-radius:50%;background:#2ecc71;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 0 0 5px #2ecc7144">✓</div><div><b style="font-size:19px">Aktif</b><br><small style="font-size:13px;opacity:.85">EBYS oturumu açık kalacak</small></div>');setTimeout(function(){p.style.opacity=1;p.style.transform='translate(-50%,-50%)'},20);setTimeout(function(){p.style.opacity=0},2100);setTimeout(function(){p.remove()},2500)})();`;
 const bm=document.getElementById('bm'),cp=document.getElementById('cp');
 document.getElementById('code').textContent=code;bm.setAttribute('href',code);
-bm.addEventListener('click',e=>{e.preventDefault();cp.focus();cp.textContent='Bu düğme sürüklenir, tıklanmaz';setTimeout(()=>cp.textContent='Kodu kopyala',2400)});
-cp.onclick=async()=>{try{await navigator.clipboard.writeText(code)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('code'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}
- cp.textContent='Kopyalandı ✓';setTimeout(()=>cp.textContent='Kodu kopyala',2000)};
+const hint=document.getElementById('hint'),hintHTML=hint.innerHTML;let ht,ct;
+bm.addEventListener('click',e=>{e.preventDefault();sfx('warn');hint.textContent='Tıklamayın, yer imleri çubuğuna sürükleyin';clearTimeout(ht);ht=setTimeout(()=>hint.innerHTML=hintHTML,2600)});
+bm.addEventListener('dragstart',()=>sfx('grab'));
+bm.addEventListener('dragend',e=>{if(e.dataTransfer.dropEffect!=='none')sfx('ok')});
+cp.onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(code)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('code'));getSelection().removeAllRanges();getSelection().addRange(r);try{ok=document.execCommand('copy')}catch(x){ok=false}}
+ sfx(ok?'ok':'warn');cp.textContent=ok?'Kopyalandı ✓':'Kopyalanamadı, kodu elle seçin';clearTimeout(ct);ct=setTimeout(()=>cp.textContent='Kodu kopyala',2400)};
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.tab,.pane').forEach(x=>x.classList.remove('on'));
- b.classList.add('on');document.getElementById(b.dataset.p).classList.add('on')});
+ b.classList.add('on');document.getElementById(b.dataset.p).classList.add('on');
+ document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));sfx('tap')});
 })();
 </script>
 <script>
 (()=>{const b=document.getElementById('share'),u=location.href.split('#')[0];
-b.onclick=async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:u});else{await navigator.clipboard.writeText(u);b.textContent='Bağlantı kopyalandı'}}catch(e){if(e.name!=='AbortError')b.textContent=u}}})();
+b.onclick=async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:u});else{await navigator.clipboard.writeText(u);b.textContent='Bağlantı kopyalandı'}sfx('ok')}catch(e){if(e.name!=='AbortError')b.textContent=u}}})();
+</script>
+<script>
+(()=>{const d=document.querySelector('.demo');if('IntersectionObserver'in window)new IntersectionObserver(e=>d.classList.toggle('paused',!e[0].isIntersecting)).observe(d)})();
 </script>
 </body>
 </html>

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js" defer></script>
 <script>
 /* Tema: ana sayfadaki 'emv' anahtarını kullanır, yoksa sistem temasına uyar */
 (function(){var t=null;try{t=localStorage.getItem('emv')}catch(e){}
@@ -196,6 +196,30 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .bar .logo::after{content:'Atölye';font:700 .62rem 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:7px;color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--g2))}
 .backrow{text-align:left;margin-bottom:6px}
 footer a{color:var(--accent)}
+
+/* ══ İyileştirmeler ══ */
+#screen,#dene{scroll-margin-top:calc(72px + env(safe-area-inset-top,0px))}
+.item,.srcs button,.npbar button,.vc button{touch-action:manipulation}
+.item .st{min-width:40px;min-height:40px;display:grid;place-items:center}
+.item:active{transform:scale(.985)}
+/* yükleme/hata ekranı açıkken de tam ekrandan çıkılabilsin */
+.stage.fs .ph:not([hidden])~.vc{display:flex;opacity:1;pointer-events:auto}
+.screen:fullscreen .ph:not([hidden])~.vc{display:flex;opacity:1;pointer-events:auto}
+.feat>div{padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--border2);box-shadow:var(--shadow)}
+.dock{display:none}
+@media(max-width:700px){
+ main{padding-left:14px;padding-right:14px}
+ .feat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .feat>div{padding:14px}
+ .unit{padding:6px;border-radius:20px}.screen{border-radius:15px}
+ .list{max-height:52vh}
+ .dock{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px;border-radius:18px;background:var(--surface);border:1px solid var(--border2);box-shadow:var(--glow);transform:translateY(160%);visibility:hidden;transition:transform .3s,visibility .3s}
+ .dock.on{transform:none;visibility:visible}
+ .dock span{display:flex;flex-direction:column;font-size:.86rem}.dock small{font-size:.68rem;color:var(--txt3)}
+ .dock .btn{min-height:44px}
+ html.fs-lock .dock{display:none}
+}
+@media(max-width:340px){.feat{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -236,7 +260,7 @@ footer a{color:var(--accent)}
 <div class="osd" id="osd" aria-hidden="true"></div>
 </div></div>
 <aside class="sidep" id="panel"><div class="pin">
-<div class="srcs" id="tabs" role="tablist" aria-label="Kaynak"></div>
+<div class="srcs" id="tabs" role="group" aria-label="Kaynak"></div>
 <div class="npbar" id="bar" hidden><span class="now" id="now"></span><button type="button" id="bp" aria-label="Önceki"></button><button type="button" id="bt" aria-label="Oynat / duraklat"></button><button type="button" id="bn" aria-label="Sonraki"></button><button type="button" id="bz" aria-label="Uyku zamanlayıcı" aria-pressed="false"></button></div>
 <div class="pbody">
 <div class="ctl" id="c-tv" hidden><div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="tvq" type="search" placeholder="Kanal ara" aria-label="Kanal ara" autocomplete="off"></div><div class="list" id="tvl" aria-label="TV kanalları"></div></div>
@@ -269,6 +293,7 @@ footer a{color:var(--accent)}
 </section>
 <section><a class="btn p dl" href="https://github.com/emvalis/atolye/releases/download/Emvalis-Drive.apk/Emvalis-Drive.apk">Android için indir</a><p class="note">Direksiyon başındayken gözün yolda olsun.</p></section>
 </main>
+<div class="dock" id="dock"><span><b>Emvalis Drive</b><small>Ücretsiz APK · Android 8+</small></span><a class="btn p dl" href="https://github.com/emvalis/atolye/releases/download/Emvalis-Drive.apk/Emvalis-Drive.apk">İndir</a></div>
 <footer><span>© Emvalis · <a href="../../">Atölye</a> · Emvalis Drive</span><span class="legal">Android Auto, Google LLC’nin markasıdır; bu uygulama Google ile bağlantılı değildir.</span></footer>
 <script>
 (()=>{
@@ -293,11 +318,13 @@ const ICON={tv:SV+'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 
   yt:SV+'<rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg>',
   radio:SV+'<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 010 8.4M7.8 16.2a6 6 0 010-8.4M19.1 4.9a10 10 0 010 14.2M4.9 19.1a10 10 0 010-14.2"/></svg>',
   map:SV+'<path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'};
-const bs=Object.entries(TABS).map(([k,v])=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.innerHTML=ICON[k]+'<span>'+v+'</span>';b.dataset.k=k;b.onclick=()=>{open(k);tone([600,900])};$('tabs').append(b);return b});
+const bs=Object.entries(TABS).map(([k,v])=>{const b=document.createElement('button');b.type='button';b.innerHTML=ICON[k]+'<span>'+v+'</span>';b.dataset.k=k;b.onclick=()=>{open(k);tone([600,900])};$('tabs').append(b);return b});
 function pane(id){document.querySelectorAll('.dpane').forEach(p=>p.classList.toggle('on',p.id===id))}
+let rt;
 function quiet(keep){
-  if(keep!=='tv')tv.pause();
-  if(keep!=='radio')radio.pause();
+  if(keep!=='tv'){clearTimeout(pt);tv.pause();if(hls)hls.stopLoad()}
+  else if(hls&&tvCur>=0)hls.startLoad();
+  if(keep!=='radio'){clearTimeout(rt);radio.pause()}
 }
 function open(k){
   cur=k;msg('');pane('p-'+k);quiet(k);try{localStorage.setItem('emv-tab',k)}catch(e){}
@@ -313,15 +340,16 @@ function emptyEl(t,retry){const e=document.createElement('div');e.className='nor
 function item(name,i,cb,kind,x){const b=document.createElement('button');b.type='button';b.className='item';b.dataset.i=i;
   const av=document.createElement('span');av.className='av';av.textContent=(name.replace(/[^\p{L}\p{N}]/gu,'').slice(0,2)||'•').toLocaleUpperCase('tr');
   const nm=document.createElement('span');nm.className='nm';nm.textContent=name;
-  const st=document.createElement('span');st.className='st'+(isFav(kind,x)?' on':'');st.textContent='★';st.setAttribute('role','button');st.setAttribute('aria-label','Favori');
+  const st=document.createElement('span');st.className='st'+(isFav(kind,x)?' on':'');st.textContent='★';st.setAttribute('role','button');st.setAttribute('aria-label','Favori');st.tabIndex=0;st.setAttribute('aria-pressed',isFav(kind,x));
+  st.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();st.click()}};
   st.onclick=e=>{e.stopPropagation();togFav(kind,x);kind==='tv'?drawTv():drawR()};
   const pl=document.createElement('i');pl.className='pl';b.append(av,nm,st,pl);b.onclick=cb;return b}
 const fav=(()=>{try{return JSON.parse(localStorage.getItem('emv-fav')||'{}')}catch(e){return {}}})(),favOnly={tv:false,radio:false},vis={};
 const isFav=(k,x)=>(fav[k]||[]).includes(x.url);
 function togFav(k,x){const a=fav[k]=fav[k]||[],i=a.indexOf(x.url);i<0?a.push(x.url):a.splice(i,1);try{localStorage.setItem('emv-fav',JSON.stringify(fav))}catch(e){}tone([700])}
 function draw(box,list,q,curI,play,none,kind){
-  const f=q.trim().toLocaleLowerCase('tr'),F=favOnly[kind];
-  const idx=list.map((x,i)=>i).filter(i=>(!f||list[i].name.toLocaleLowerCase('tr').includes(f))&&(!F||isFav(kind,list[i])));
+  const fold=t=>t.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,''),f=fold(q.trim()),F=favOnly[kind];
+  const idx=list.map((x,i)=>i).filter(i=>(!f||fold(list[i].name).includes(f))&&(!F||isFav(kind,list[i])));
   idx.sort((a,b)=>isFav(kind,list[b])-isFav(kind,list[a]));vis[kind]=idx;
   const rows=idx.map(i=>{const b=item(list[i].name,i,()=>play(i),kind,list[i]);b.setAttribute('aria-current',i===curI);return b});
   box.replaceChildren(...(rows.length?rows:[emptyEl(F?'Henüz favori yok. Listeden ★ ile ekle.':none)]))}
@@ -347,13 +375,13 @@ async function loadTv(){
 const tvFail=()=>{msg('Bu kanal açılmadı, başka bir kanal seç.');ph('Kanal açılmadı','Başka bir kanal seçebilirsin.','⏭ Sonraki kanal',()=>step(1))};
 let pt;
 let retry=0;
-function playTv(i){const c=tvList[i];if(!c)return;tvCur=i;mark($('tvl'),i);toScreen();setBar('tv',c.name);saveLast('tv',c);osd(c.name);ph('Yükleniyor…',c.name);clearTimeout(pt);pt=setTimeout(()=>{if(!$('ph').hidden)tvFail()},20000);
+function playTv(i){const c=tvList&&tvList[i];if(!c)return;clearTimeout(rt);radio.pause();tvCur=i;mark($('tvl'),i);toScreen();setBar('tv',c.name);saveLast('tv',c);osd(c.name);ph('Yükleniyor…',c.name);clearTimeout(pt);pt=setTimeout(()=>{if(!$('ph').hidden)tvFail()},20000);
   if(hls)hls.destroy();hls=null;msg('');retry=0;
   if(window.Hls&&Hls.isSupported()){hls=new Hls();hls.on(Hls.Events.MANIFEST_PARSED,qFill);hls.on(Hls.Events.LEVEL_SWITCHED,qLabel);hls.on(Hls.Events.ERROR,(_,d)=>{if(!d.fatal)return;
     if(d.type===Hls.ErrorTypes.NETWORK_ERROR&&retry++<3)hls.startLoad();
     else if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&retry++<3)hls.recoverMediaError();else tvFail()});hls.loadSource(c.url);hls.attachMedia(tv)}
   else{tv.src=c.url;qNative()}
-  tv.playbackRate=spd;tv.play().catch(()=>{});tone([600,900])}
+  tv.playbackRate=spd;tv.play().catch(e=>{if(e.name==='NotAllowedError'){clearTimeout(pt);ph('Hazır',c.name,'▶ Oynat',()=>tv.play())}});tone([600,900])}
 async function loadRadio(){
   if(rList)return;
   $('rl').replaceChildren(emptyEl('İstasyonlar yükleniyor…'));
@@ -366,12 +394,12 @@ async function loadRadio(){
   }
   rList=null;$('rl').replaceChildren(emptyEl('İstasyon listesi alınamadı.',loadRadio));
 }
-function playR(i){const s=rList[i];if(!s)return;rCur=i;rr=0;mark($('rl'),i);toScreen();$('rn').textContent=s.name;setBar('radio',s.name);saveLast('radio',s);msg('');radio.src=s.url;
-  radio.play().catch(()=>msg('Bu istasyon açılmadı, başka birini seç.'));tone([600,900])}
+function playR(i){const s=rList&&rList[i];if(!s)return;clearTimeout(rt);clearTimeout(pt);tv.pause();if(hls)hls.stopLoad();rCur=i;rr=0;mark($('rl'),i);toScreen();$('rn').textContent=s.name;setBar('radio',s.name);saveLast('radio',s);msg('');radio.src=s.url;
+  radio.play().catch(e=>{if(e.name==='NotAllowedError')msg('Başlatmak için oynat düğmesine dokun.');else if(e.name!=='AbortError')msg('Bu istasyon açılmadı, başka birini seç.')});tone([600,900])}
 let rr=0;
 radio.onplaying=()=>{rr=0;$('eq').classList.add('play')};
 radio.onpause=()=>$('eq').classList.remove('play');
-radio.onerror=()=>{$('eq').classList.remove('play');if(rCur>=0&&rr++<3){msg('Bağlantı koptu, yeniden deneniyor…');setTimeout(()=>{radio.load();radio.play().catch(()=>{})},1500)}else msg('Yayın kesildi, başka istasyon seç.')};
+radio.onerror=()=>{$('eq').classList.remove('play');if(rCur>=0&&rr++<3){msg('Bağlantı koptu, yeniden deneniyor…');clearTimeout(rt),rt=setTimeout(()=>{if(cur!=='radio')return;radio.load();radio.play().catch(()=>{})},1500)}else msg('Yayın kesildi, başka istasyon seç.')};
 tv.onerror=()=>{if(!hls)tvFail()};
 /* Favori / uyku / medya oturumu */
 const IC={prev:SV+'<path d="M6 5v14M19 5L9 12l10 7z"/></svg>',next:SV+'<path d="M18 5v14M5 5l10 7-10 7z"/></svg>',play:SV+'<path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>',pause:SV+'<path d="M8 5v14M16 5v14" stroke-width="3"/></svg>',moon:SV+'<path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></svg>'};
@@ -396,13 +424,13 @@ const SL=[0,15,30,60];let si=0,sto;
 $('bz').onclick=()=>{si=(si+1)%SL.length;clearTimeout(sto);
   if(SL[si])sto=setTimeout(()=>{tv.pause();radio.pause();si=0;$('bz').setAttribute('aria-pressed','false');msg('Uyku zamanlayıcı yayını durdurdu.')},SL[si]*6e4);
   $('bz').setAttribute('aria-pressed',String(!!SL[si]));msg(SL[si]?'Uyku zamanlayıcı: '+SL[si]+' dk':'Uyku zamanlayıcı kapalı')};
-addEventListener('offline',()=>msg('İnternet bağlantısı yok.'));addEventListener('online',()=>msg(''));
+addEventListener('offline',()=>msg('İnternet bağlantısı yok.'));addEventListener('online',()=>{msg('');if(cur==='tv')loadTv();else if(cur==='radio')loadRadio()});
 /* Son izlenen, boş ekran, kalite, tek tip tam ekran */
 let last={};try{last=JSON.parse(localStorage.getItem('emv-last')||'{}')}catch(e){}
 function saveLast(k,x){last[k]={name:x.name,url:x.url};try{localStorage.setItem('emv-last',JSON.stringify(last))}catch(e){}}
 function ph(t,sub,btn,fn){$('ph').hidden=false;$('pht').textContent=t;$('phs').textContent=sub||'';const b=$('phb');b.hidden=!btn;b.textContent=btn||'';b.onclick=fn||null}
 function phIdle(){const l=last.tv;ph('Bir kanal seçin','Listeden bir kanala dokun.',l&&'▶ Devam et: '+l.name,()=>{const i=tvList?tvList.findIndex(x=>x.url===l.url):-1;i>=0?playTv(i):msg('Kanal listesi yükleniyor, birazdan tekrar dene.')})}
-tv.addEventListener('playing',()=>{$('ph').hidden=true});
+tv.addEventListener('playing',()=>{clearTimeout(pt);msg('');$('ph').hidden=true});
 phIdle();
 const rb=document.createElement('button');rb.type='button';rb.className='btn p';rb.hidden=true;$('rn').after(rb);
 (function(){const l=last.radio;$('rn').textContent='Bir istasyon seçin';if(!l)return;rb.hidden=false;rb.textContent='▶ Devam et: '+l.name;
@@ -507,5 +535,13 @@ document.addEventListener('click',e=>{if(e.target.closest('.dl'))tone([523,659,7
 })();
 </script>
 <script src="../../assets/atolye.js"></script>
+<script>
+(()=>{const d=document.getElementById('dock'),a=document.querySelector('.actions');
+if(!('IntersectionObserver'in window)||/iphone|ipad|ipod/i.test(navigator.userAgent))return;
+const seen=new Map(),els=[a,document.getElementById('dene'),document.querySelector('footer')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));
+ d.classList.toggle('on',![...seen.values()].some(Boolean)&&a.getBoundingClientRect().bottom<0)});
+els.forEach(e=>e&&io.observe(e));})();
+</script>
 </body>
 </html>

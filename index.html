@@ -45,13 +45,13 @@ document.getElementById("themeColorMeta").content=t==="dark"?"#110E0B":"#F5EFE4"
   <div class="tbar rv" style="--d:4">
     <div class="sch">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Ara: ebys, program, çözüm" autocomplete="off" aria-label="Atölyede ara">
+      <input id="q" type="search" enterkeyhint="search" placeholder="Ara: ebys, program, çözüm" autocomplete="off" aria-label="Atölyede ara">
       <kbd>/</kbd>
     </div>
-    <div class="seg" role="tablist" aria-label="Kategori">
-      <button type="button" class="on" data-c="all">Tümü <em></em></button>
-      <button type="button" data-c="arac">Araçlar <em></em></button>
-      <button type="button" data-c="program">Programlar <em></em></button>
+    <div class="seg" role="group" aria-label="Kategori">
+      <button type="button" class="on" data-c="all" aria-pressed="true">Tümü <em></em></button>
+      <button type="button" data-c="arac" aria-pressed="false">Araçlar <em></em></button>
+      <button type="button" data-c="program" aria-pressed="false">Programlar <em></em></button>
     </div>
   </div>
 
@@ -65,11 +65,17 @@ document.getElementById("themeColorMeta").content=t==="dark"?"#110E0B":"#F5EFE4"
     <a class="row rv" style="--d:6" data-c="program" href="uretim/emvalis-drive/" data-k="emvalis drive uygulama android auto tv youtube radyo araç">
       <span class="no">02</span>
       <div class="ic2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17H3v-5l2-5h14l2 5v5h-2M3 12h18M7 17h10"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg></div>
-      <div class="tx"><h3>Emvalis Drive</h3><p>Beklemenin en keyifli hali için telefonunuzu bağlayıp arkanıza yaslanmanız yeterli, çünkü YouTube, canlı TV ve internet tarayıcısı artık araba ekranınızda sizi bekliyor.</p><div class="tg"><span class="tag">Android Auto</span><span class="tag">Canlı TV</span><span class="tag">Reklamsız Youtube</span><span class="tag">Tarayıcı</span></div></div>
+      <div class="tx"><h3>Emvalis Drive</h3><p>Beklemenin en keyifli hali için telefonunuzu bağlayıp arkanıza yaslanmanız yeterli, çünkü YouTube, canlı TV ve internet tarayıcısı artık araba ekranınızda sizi bekliyor.</p><div class="tg"><span class="tag">Android Auto</span><span class="tag">Canlı TV</span><span class="tag">Reklamsız YouTube</span><span class="tag">Tarayıcı</span></div></div>
+      <span class="go2"><b>Aç</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="row rv" style="--d:7" data-c="program" href="uretim/emvalis-nexus/" data-k="emvalis nexus windows asistan otomasyon bot e-kütük imza belge onay ilmühaber sms numlock klavye">
+      <span class="no">03</span>
+      <div class="ic2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+      <div class="tx"><h3>Emvalis Nexus</h3><p>Günlük bilgisayar işlerinizi hızlandıran Windows asistanı. Tekrarlayan görevleri otomatikleştirir, sık kullandığınız araçları tek yerde toplar.</p><div class="tg"><span class="tag">Windows</span><span class="tag">Otomasyon</span><span class="tag">Hızlı erişim</span></div></div>
       <span class="go2"><b>Aç</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
   </div>
-  <p class="empty" id="e">Sonuç bulunamadı. Başka bir kelime deneyin.</p>
+  <p class="empty" id="e" role="status">Sonuç bulunamadı. Başka bir kelime deneyin.</p>
 
   <section class="idea rv" style="--d:0">
     <div><h2>Aradığınız araç yok mu?</h2><p>Bir fikriniz ya da isteğiniz varsa yazın. Atölyede sıradaki işi sizin önerileriniz belirler.</p></div>
@@ -86,16 +92,16 @@ document.getElementById("themeColorMeta").content=t==="dark"?"#110E0B":"#F5EFE4"
 (()=>{
 const q=document.getElementById('q'),e=document.getElementById('e');
 const rows=[...document.querySelectorAll('.row')],segs=[...document.querySelectorAll('.seg button')];
-const n=s=>s.toLocaleLowerCase('tr');let cat='all';
+const n=s=>s.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');let cat='all';
 segs.forEach(b=>{b.querySelector('em').textContent=b.dataset.c==='all'?rows.length:rows.filter(r=>r.dataset.c===b.dataset.c).length});
-function run(){const v=n(q.value.trim());let c=0;
- rows.forEach(r=>{const m=(cat==='all'||r.dataset.c===cat)&&(!v||n(r.textContent+' '+r.dataset.k).includes(v));r.hidden=!m;if(m)c++});
+function run(){const w=n(q.value.trim()).split(/\s+/);let c=0;
+ rows.forEach(r=>{const m=(cat==='all'||r.dataset.c===cat)&&w.every(x=>n(r.querySelector('.tx').textContent+' '+r.dataset.k).includes(x));r.hidden=!m;if(m)c++});
  e.style.display=c?'none':'block'}
 q.addEventListener('input',run);
 q.addEventListener('keydown',ev=>{if(ev.key==='Escape'){q.value='';run()}
- if(ev.key==='Enter'){const a=rows.find(r=>!r.hidden&&r.href);if(a)location.href=a.href}});
-segs.forEach(b=>b.onclick=()=>{cat=b.dataset.c;segs.forEach(x=>x.classList.toggle('on',x===b));run()});
-addEventListener('keydown',ev=>{if(ev.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ev.preventDefault();q.focus()}});
+ if(ev.key==='Enter'&&q.value.trim()){q.blur();const a=rows.find(r=>!r.hidden&&r.href);if(a)location.href=a.href}});
+segs.forEach(b=>b.onclick=()=>{cat=b.dataset.c;segs.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});run()});
+addEventListener('keydown',ev=>{if(ev.key==='/'&&!ev.ctrlKey&&!ev.metaKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ev.preventDefault();q.focus()}});
 })();
 </script>
 </body>
